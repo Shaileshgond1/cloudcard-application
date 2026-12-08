@@ -47,6 +47,6 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      name: check-docker
-      run: docker --version
+      - name: check-docker
+        run: docker --version
       
