@@ -41,3 +41,12 @@ jobs:
           name: userservice-jar
           path: ./artifact
 
+
+
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      name: check-docker versin
+      run: docker --version
+      
