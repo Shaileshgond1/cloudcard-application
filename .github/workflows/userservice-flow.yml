@@ -45,4 +45,28 @@ jobs:
     steps:
       - name: check-docker
         run: docker --version
+
+
+      - name: copycode
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: 'backend/user-service/'
+          sparse-checkout-cone-mode: true
+      
+      - name: download JAR Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: userservice-jar
+          path: backend/user-service/target/
+
+      - name: build image
+        working-directory: 'backend/user-service'
+        run: docker build -t userservice:v1 .
+
+
+
+
+
+
+
       
