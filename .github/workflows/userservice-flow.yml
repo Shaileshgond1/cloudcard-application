@@ -4,7 +4,7 @@ on:
     branches:
       - userservice
     paths:
-      - 'frontend/cloudcart/user-service/**'
+      - 'cloudcart/backend/user-service/**'
 
 
 jobs:
