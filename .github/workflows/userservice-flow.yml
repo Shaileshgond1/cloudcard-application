@@ -15,7 +15,7 @@ jobs:
       - name: copycode
         uses: actions/checkout@v4
         with:
-          sparse-checkout: 'frontend/cloudcart/user-service/'
+          sparse-checkout: 'cloudcart/backend/user-service/'
           sparse-checkout-cone-mode: true
 
 
@@ -26,7 +26,7 @@ jobs:
           java-version: '17'          
  
       - name: build jar
-        working-directory: 'frontend/cloudcart/user-service'
+        working-directory: 'cloudcart/backend/user-service'
         run: mvn clean package
         
 
