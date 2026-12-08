@@ -1,4 +1,4 @@
-name: ciflow
+name: userservice-flow
 on:
   push:
     branches:
