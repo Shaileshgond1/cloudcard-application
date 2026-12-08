@@ -4,7 +4,7 @@ on:
     branches:
       - userservice
     paths:
-      - 'cloudcart/backend/user-service/**'
+      - 'backend/user-service/**'
 
 
 jobs:
@@ -15,7 +15,7 @@ jobs:
       - name: copycode
         uses: actions/checkout@v4
         with:
-          sparse-checkout: 'cloudcart/backend/user-service/'
+          sparse-checkout: 'backend/user-service/'
           sparse-checkout-cone-mode: true
 
 
@@ -26,7 +26,7 @@ jobs:
           java-version: '17'          
  
       - name: build jar
-        working-directory: 'cloudcart/backend/user-service'
+        working-directory: 'backend/user-service'
         run: mvn clean package
         
 
