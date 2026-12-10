@@ -64,6 +64,11 @@ jobs:
           echo "Repository: $GITHUB_REPOSITORY"
           echo "Branch: $GITHUB_REF"
           echo "Event: $GITHUB_EVENT_NAME"
+      - name: GitHub OIDC Debug
+        run: |
+          echo "Repository=$GITHUB_REPOSITORY"
+          echo "Ref=$GITHUB_REF"
+          echo "Actor=$GITHUB_ACTOR"
 
       # AWS OIDC authentication
       - name: Configure AWS credentials
