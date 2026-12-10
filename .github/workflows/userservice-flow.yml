@@ -76,6 +76,12 @@ jobs:
         run: |
           docker build -t userservice:${{ github.sha }} .
 
+      - name: Debug GitHub context
+        run: |
+          echo "Repository: $GITHUB_REPOSITORY"
+          echo "Branch: $GITHUB_REF"
+          echo "Event: $GITHUB_EVENT_NAME"
+
       # Tag image with ECR repository URI
       - name: Tag Docker image
         run: |
