@@ -48,6 +48,12 @@ jobs:
       - name: docker version
         run: docker --version
 
+      - name: code-checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: 'backend/user-service/'
+          sparse-checkout-cone-mode: true
+
       - name: docker image build
         working-directory: 'backend/user-service'
         run: docker build -t userservice:v1 .
