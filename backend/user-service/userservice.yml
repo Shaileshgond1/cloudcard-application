@@ -4,7 +4,7 @@ on:
     branches:
       - us erservice
     paths:
-      - 'frontend/cloudcart/user-service/**'
+      - rontend/cloudcart/user-service/**'
   build:
     runs-on: ubuntu-latest
 

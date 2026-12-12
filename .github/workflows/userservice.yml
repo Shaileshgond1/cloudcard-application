@@ -5,6 +5,8 @@ on:
       - userservice
     paths:
       - 'backend/user-service/**'
+permissions:
+  id-token: write
 
 jobs:
   build:
