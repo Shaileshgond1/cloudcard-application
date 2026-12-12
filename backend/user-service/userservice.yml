@@ -1,4 +1,4 @@
-name: ciflow
+dvsdname: ciflow
 on:
   push:
     branches:

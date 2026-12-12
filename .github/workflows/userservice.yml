@@ -45,6 +45,37 @@ jobs:
       - name: docker version
         run: docker --version
 
+      - name: docker image build
+        working-directory: 'backend/user-service'
+        run: docker build -t userservice:v1 .
+
+      - name: aws configure
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::566856299054:role/githubrole
+          aws-region: ap-south-1
+
+      - name: aws ecr login
+        id: aws-login
+        uses: aws-actions/amazon-ecr-login@v2
+        
+      - name: docker image tag
+        run: |
+          docker tag userservice:v1 ${{steps.aws-login.outputs.registry}}/ecom/cloudcard:userservice-${{github.sha}}
+
+      - name: docker image push
+        run: |
+          docker push ${{steps.aws-login.outputs.registry}}/ecom/cloudcard:userservice-${{github.sha}}
+
+
+          
+
+
+
+
+
+
+
 
 
 
