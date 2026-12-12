@@ -1,1 +1,56 @@
-thisb is user service .yml
+name: userservice
+on:
+  push: 
+    branches:
+      - userservice
+    paths:
+      - 'backend/user-service/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: code-checkout
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: 'backend/user-service/'
+          sparse-checkout-cone-mode: true
+
+ 
+      - name: java-version-check
+        runs: java --version
+
+
+      - name: setup-java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: maven
+    
+
+      - name: build jar
+        working-directory: 'backend/user-service/'
+        runs: mvn clean install
+        
+
+
+      - name: upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: user-service.jar
+          path: backend/user-service/target/
+
+
+      - name: docker version
+        runs: docker --version
+
+
+
+
+
+
+
+
+
+
