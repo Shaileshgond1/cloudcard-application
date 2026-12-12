@@ -1,4 +1,4 @@
-name: productservice
+name: paymentservice
 on:
   push: 
     branches:
@@ -12,7 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: code-checkout
+      - name: code-checkout-forpayment
         uses: actions/checkout@v4
         with:
           sparse-checkout: 'backend/payment-service/'
@@ -57,7 +57,7 @@ jobs:
           sparse-checkout-cone-mode: true
 
       - name: docker image build
-        working-directory: 'backend/payment-service'
+        working-directory: 'backend/payment-service/'
         run: docker build -t paymentservice:v1 .
 
       - name: aws configure
