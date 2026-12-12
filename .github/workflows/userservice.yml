@@ -41,7 +41,10 @@ jobs:
           name: user-service.jar
           path: backend/user-service/target/
 
-
+  docker:
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
       - name: docker version
         run: docker --version
 
