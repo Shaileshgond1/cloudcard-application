@@ -30,3 +30,30 @@ jobs:
 
       - name: java version
         run: java --version 
+
+      - name: java build
+        working-directory: 'backend/order-service/'
+        run: mvn clean package
+
+      - name: jar upload
+        uses: actions/artifact-upload@v4
+        with:
+          name: orderservice.jar
+          path: 'backend/order-service/target/'
+
+
+ 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
