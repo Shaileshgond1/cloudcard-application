@@ -78,8 +78,6 @@ jobs:
 
           echo "$TOKEN" | cut -d "." -f2 | base64 -d | jq .
 
-      - name: aws-ecr-login
-        uses: aws-actions/amazon-ecr-login@v2
 
       - name: aws login
         uses: aws-actions/configure-aws-credentials@v4
@@ -87,7 +85,8 @@ jobs:
           role-to-assume: 'arn:aws:iam::566856299054:role/githubrole'
           aws-region: 'ap-south-1'
 
-
+      - name: aws-ecr-login
+        uses: aws-actions/amazon-ecr-login@v2
 
 
       - name: docker-tag
