@@ -42,13 +42,32 @@ jobs:
           path: 'backend/order-service/target/'
 
 
-
   docker:
     needs: build
     runs-on: ubuntu-latest
     steps:
       - name: docker version
         run: docker --version
+
+      - name: checkoutcode
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: 'backend/order-service/'
+          sparse-checkout-cone-mode: true
+
+      - name: jar download
+        uses: actions/download-artifact@v4
+        with:
+          name: orderservice.jar
+          path: 'backend/order-service/target/'
+
+      - name: docker build
+        working-directory: 'backend/order-service/'
+        run: docker build -t orderservice:v1 .
+
+
+
+
 
 
  
