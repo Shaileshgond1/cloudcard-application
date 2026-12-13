@@ -42,6 +42,15 @@ jobs:
           path: 'backend/order-service/target/'
 
 
+
+  docker:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: docker version
+        run: docker --version
+
+
  
  
 
