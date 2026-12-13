@@ -79,10 +79,17 @@ jobs:
       - name: aws-ecr-login
         uses: aws-actions/amazon-ecr-login@v2
 
+      - name: Print OIDC token information
+        run: |
+          TOKEN=$(curl -sS \
+          -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+          "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=sts.amazonaws.com" \
+           | jq -r '.value')
 
+          echo "$TOKEN" | cut -d "." -f2 | base64 -d | jq .
       - name: docker-tag
         run: |
-          docker tag orderservice:v1 566856299054.dkr.ecr.ap-south-1.amazonaws.com/ecom/cloudcard-orderservice-${{github.sha}}      
+          docker tag orderservice:v1 566856299054.dkr.ecr.ap-south-1.amazonaws.com/ecom/cloudcard-orderservice:${{github.sha}}      
 
       - name: docker-push
         run: |
