@@ -91,11 +91,11 @@ jobs:
 
       - name: docker-tag
         run: |
-          docker tag orderservice:v1 566856299054.dkr.ecr.ap-south-1.amazonaws.com/ecom/cloudcard/orderservice:${{github.sha}}      
+          docker tag orderservice:v1 566856299054.dkr.ecr.ap-south-1.amazonaws.com/ecom/cloudcard:productservice-${{github.sha}}      
 
       - name: docker-push
         run: |
-          docker push 566856299054.dkr.ecr.ap-south-1.amazonaws.com/ecom/cloudcard/orderservice:${{github.sha}}  
+          docker push 566856299054.dkr.ecr.ap-south-1.amazonaws.com/ecom/cloudcard:productservice-${{github.sha}} 
                               
 
     
