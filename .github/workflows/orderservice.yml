@@ -6,6 +6,10 @@ on:
     paths:
       - 'backend/order-service/**'
 
+permissions:
+  id-token: write
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -65,9 +69,26 @@ jobs:
         working-directory: 'backend/order-service/'
         run: docker build -t orderservice:v1 .
 
+      - name: aws login
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: 'arn:aws:iam::566856299054:role/githubrole'
+          aws-region: 'ap-south-1'
 
 
+      - name: aws-ecr-login
+        uses: aws-actions/amazon-ecr-login@v2
 
+
+      - name: docker-tag
+        run: |
+          docker tag orderservice:v1 566856299054.dkr.ecr.ap-south-1.amazonaws.com/ecom/cloudcard-orderservice:${{github.sha}}      
+
+      - name: docker-tag
+        run: |
+          docker push orderservice:v1 566856299054.dkr.ecr.ap-south-1.amazonaws.com/ecom/cloudcard-orderservice:${{github.sha}}  
+
+    
 
 
  
