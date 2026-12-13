@@ -36,7 +36,7 @@ jobs:
         run: mvn clean package
 
       - name: jar upload
-        uses: actions/artifact-upload@v4
+        uses: actions/upload-artifact@v4
         with:
           name: orderservice.jar
           path: 'backend/order-service/target/'
