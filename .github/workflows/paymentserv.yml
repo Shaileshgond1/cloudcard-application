@@ -2,7 +2,7 @@ name: orderservice
 on:
   push: 
     branches:
-      - paymentservice
+      - orderservice
     paths:
       - 'backend/order-service/**'
 permissions:
