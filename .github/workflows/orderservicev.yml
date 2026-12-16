@@ -72,7 +72,7 @@ jobs:
         
       - name: docker image tag
         run: |
-          docker tag paymentservice:v1 ${{steps.aws-login.outputs.registry}}/ecom/cloudcard:orderservice-${{github.sha}}
+          docker tag orderservice:v1 ${{steps.aws-login.outputs.registry}}/ecom/cloudcard:orderservice-${{github.sha}}
       - name: docker image push
         run: |
           docker push ${{steps.aws-login.outputs.registry}}/ecom/cloudcard:orderservice-${{github.sha}}
