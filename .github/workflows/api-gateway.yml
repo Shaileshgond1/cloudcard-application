@@ -1,10 +1,10 @@
-name: cartservice
+name: api-gateway
 on:
   push: 
     branches:
-      - cartservice
+      - apigateway
     paths:
-      - 'backend/cart-service/**'
+      - 'backend/api-gateway/**'
 permissions:
   id-token: write
 
@@ -15,7 +15,7 @@ jobs:
       - name: code-checkout
         uses: actions/checkout@v4
         with:
-          sparse-checkout: 'backend/cart-service/'
+          sparse-checkout: 'backend/api-gateway/'
           sparse-checkout-cone-mode: true
 
  
@@ -32,7 +32,7 @@ jobs:
     
 
       - name: build jar
-        working-directory: 'backend/cart-service/'
+        working-directory: 'backend/api-gateway/'
         run: mvn clean install
         
 
@@ -41,7 +41,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: user-service.jar
-          path: backend/cart-service/target/
+          path: backend/api-gateway/target/
 
   docker:
     runs-on: ubuntu-latest
@@ -53,12 +53,12 @@ jobs:
       - name: code-checkout
         uses: actions/checkout@v4
         with:
-          sparse-checkout: 'backend/cart-service/'
+          sparse-checkout: 'backend/api-gateway/'
           sparse-checkout-cone-mode: true
 
       - name: docker image build
-        working-directory: 'backend/cart-service'
-        run: docker build -t cartservice:v1 .
+        working-directory: 'backend/api-gateway'
+        run: docker build -t apigateway:v1 .
 
       - name: aws configure
         uses: aws-actions/configure-aws-credentials@v4
@@ -72,11 +72,11 @@ jobs:
         
       - name: docker image tag
         run: |
-          docker tag cartservice:v1 ${{steps.aws-login.outputs.registry}}/ecom/cloudcard:cartservice-${{github.sha}}
+          docker tag apigateway:v1 ${{steps.aws-login.outputs.registry}}/ecom/cloudcard:apigateway-${{github.sha}}
 
       - name: docker image push
         run: |
-          docker push ${{steps.aws-login.outputs.registry}}/ecom/cloudcard:cartservice-${{github.sha}}
+          docker push ${{steps.aws-login.outputs.registry}}/ecom/cloudcard:apigateway-${{github.sha}}
 
 
           
