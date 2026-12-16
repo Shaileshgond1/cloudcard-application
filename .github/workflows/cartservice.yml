@@ -1,10 +1,10 @@
-name: inventoryservice
+name: cartservice
 on:
   push: 
     branches:
-      - inventoryservice
+      - cartservice
     paths:
-      - 'backend/inventory-service/**'
+      - 'backend/cart-service/**'
 permissions:
   id-token: write
 
@@ -15,7 +15,7 @@ jobs:
       - name: code-checkout
         uses: actions/checkout@v4
         with:
-          sparse-checkout: 'backend/inventory-service/'
+          sparse-checkout: 'backend/cart-service/'
           sparse-checkout-cone-mode: true
 
  
@@ -32,7 +32,7 @@ jobs:
     
 
       - name: build jar
-        working-directory: 'backend/inventory-service/'
+        working-directory: 'backend/cart-service/'
         run: mvn clean install
         
 
@@ -41,7 +41,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: user-service.jar
-          path: backend/inventory-service/target/
+          path: backend/cart-service/target/
 
   docker:
     runs-on: ubuntu-latest
@@ -53,12 +53,12 @@ jobs:
       - name: code-checkout
         uses: actions/checkout@v4
         with:
-          sparse-checkout: 'backend/inventory-service/'
+          sparse-checkout: 'backend/cart-service/'
           sparse-checkout-cone-mode: true
 
       - name: docker image build
-        working-directory: 'backend/inventory-service'
-        run: docker build -t inventoryservice:v1 .
+        working-directory: 'backend/cart-service'
+        run: docker build -t cartservice:v1 .
 
       - name: aws configure
         uses: aws-actions/configure-aws-credentials@v4
@@ -72,11 +72,11 @@ jobs:
         
       - name: docker image tag
         run: |
-          docker tag inventoryservice:v1 ${{steps.aws-login.outputs.registry}}/ecom/cloudcard:inventoryservice-${{github.sha}}
+          docker tag cartservice:v1 ${{steps.aws-login.outputs.registry}}/ecom/cloudcard:cartservice-${{github.sha}}
 
       - name: docker image push
         run: |
-          docker push ${{steps.aws-login.outputs.registry}}/ecom/cloudcard:inventoryservice-${{github.sha}}
+          docker push ${{steps.aws-login.outputs.registry}}/ecom/cloudcard:cartservice-${{github.sha}}
 
 
           
